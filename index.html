@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para a Catarina — Presente MB WAY</title>
+  <style>
+    :root {
+      --bg: #eef1f6;
+      --glass: rgba(255, 255, 255, 0.78);
+      --border: rgba(255, 255, 255, 0.85);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #0071e3;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 20%, #dbeafe 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, #fce7f3 0%, transparent 45%),
+        var(--bg);
+    }
+    .window {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.55);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .content { padding: 28px 24px 26px; text-align: center; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sub { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin-bottom: 20px; }
+    .snippet {
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #3a3a3c;
+      margin-bottom: 20px;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 980px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .reveal {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      animation: pop 0.28s ease;
+    }
+    .reveal.show { display: block; }
+    .amount { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin: 4px 0; }
+    .note { font-size: 13.5px; color: var(--muted); }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      </div>
+      <span>gift-catarina.pkg</span>
+      <span style="width:44px"></span>
+    </div>
+    <div class="content">
+      <div class="eyebrow">Vale Digital</div>
+      <h1>Para a Catarina</h1>
+      <p class="sub">Um pequeno embrulho pronto a abrir — sem pressas nem filas.</p>
+
+      <div class="snippet">
+        const gift = { to: "Catarina", via: "MB WAY", locked: true };
+      </div>
+
+      <button class="btn" id="openBtn" type="button">Abrir presente</button>
+
+      <section class="reveal" id="giftBox" aria-live="polite">
+        <div class="eyebrow">Desbloqueado</div>
+        <div class="amount">30 €</div>
+        <p class="note">Enviado por MB WAY para escolheres o que te apetecer.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const btn = document.getElementById("openBtn");
+    const box = document.getElementById("giftBox");
+    btn.addEventListener("click", () => {
+      box.classList.add("show");
+      btn.textContent = "Presente aberto ✓";
+      btn.disabled = true;
+      btn.style.opacity = "0.65";
+    });
+  </script>
+</body>
+</html>
