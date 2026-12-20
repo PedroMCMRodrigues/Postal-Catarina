@@ -6,143 +6,280 @@
   <title>Para a Catarina — Presente MB WAY</title>
   <style>
     :root {
-      --bg: #eef1f6;
-      --glass: rgba(255, 255, 255, 0.78);
-      --border: rgba(255, 255, 255, 0.85);
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --accent: #0071e3;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      --pine: #12392e;
+      --red: #b93232;
+      --gold: #d4ad62;
+      --cream: #fffaf1;
+      --ink: #24322d;
+      --muted: #6f746f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
+      padding: 32px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at 18% 20%, #dbeafe 0%, transparent 45%),
-        radial-gradient(circle at 82% 78%, #fce7f3 0%, transparent 45%),
-        var(--bg);
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.14) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 72%, rgba(255, 255, 255, 0.10) 0 2px, transparent 3px),
+        linear-gradient(145deg, #0d3027 0%, #1d4b3d 55%, #12382e 100%);
+      background-size: 46px 46px, 58px 58px, auto;
     }
-    .window {
+    .card {
+      position: relative;
       width: 100%;
-      max-width: 420px;
-      border-radius: 20px;
-      background: var(--glass);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      max-width: 520px;
+      min-height: 620px;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.66)),
+        repeating-linear-gradient(0deg, transparent 0 23px, rgba(18, 57, 46, 0.025) 24px 25px),
+        var(--cream);
+      border: 10px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
       overflow: hidden;
+      text-align: center;
     }
-    .titlebar {
+    .ornament {
+      position: absolute;
+      top: 22px;
+      width: 68px;
+      height: 68px;
+      border: 1px solid rgba(212, 173, 98, 0.45);
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+    .ornament.left { left: -25px; }
+    .ornament.right { right: -25px; }
+    .ornament::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 173, 98, 0.45);
+      border-radius: 50%;
+    }
+    .content {
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 54px 38px 44px;
+    }
+    .eyebrow {
+      color: var(--red);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+    .divider {
+      width: 92px;
+      height: 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.55);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
+      gap: 8px;
+      margin: 0 auto 18px;
     }
-    .dots { display: flex; gap: 7px; }
-    .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dot.r { background: #ff5f57; }
-    .dot.y { background: #febc2e; }
-    .dot.g { background: #28c840; }
-    .content { padding: 28px 24px 26px; text-align: center; }
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--gold);
+    }
+    .divider span {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--gold);
+    }
+    h1 {
+      font-size: clamp(44px, 12vw, 64px);
+      line-height: 0.95;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+    .sub {
+      max-width: 360px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+    .seal {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(185, 50, 50, 0.25);
+      border-radius: 50%;
+      margin-bottom: 30px;
+      transition: transform 0.35s ease;
+    }
+    .seal::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px solid var(--red);
+      border-radius: 50%;
+    }
+    .seal::after {
+      content: "✦";
+      position: absolute;
+      bottom: -9px;
+      color: var(--gold);
+      background: var(--cream);
+      font-size: 15px;
+      padding: 0 7px;
+    }
+    .seal-text {
+      color: var(--red);
+      font-size: 13px;
+      line-height: 1.25;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .sub { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin-bottom: 20px; }
-    .snippet {
-      text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      background: rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.06);
-      border-radius: 12px;
-      padding: 12px 14px;
-      color: #3a3a3c;
-      margin-bottom: 20px;
+      letter-spacing: 0.12em;
+      transform: rotate(-8deg);
     }
     .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 980px;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: 500;
+      min-width: 210px;
+      border: 1px solid var(--red);
+      border-radius: 2px;
+      padding: 15px 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      background: var(--red);
+      color: var(--cream);
+      box-shadow: 0 8px 22px rgba(185, 50, 50, 0.18);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
+    .btn:hover { background: #9f2828; }
     .btn:active { transform: scale(0.98); }
     .reveal {
       display: none;
-      margin-top: 18px;
-      padding: 20px;
-      border-radius: 16px;
-      background: #fff;
-      border: 1px solid rgba(0, 0, 0, 0.07);
+      width: 100%;
+      max-width: 350px;
+      margin-top: 28px;
+      padding: 20px 18px 16px;
+      border-top: 1px solid rgba(212, 173, 98, 0.75);
+      border-bottom: 1px solid rgba(212, 173, 98, 0.75);
       animation: pop 0.28s ease;
     }
     .reveal.show { display: block; }
-    .amount { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; margin: 4px 0; }
-    .note { font-size: 13.5px; color: var(--muted); }
+    .reveal-label {
+      color: var(--gold);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .amount {
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: var(--pine);
+      margin: 10px 0 8px;
+    }
+    .note {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .confetti {
+      position: absolute;
+      width: 7px;
+      height: 12px;
+      border-radius: 1px;
+      pointer-events: none;
+      animation: fall 1.8s ease-out forwards;
+    }
     @keyframes pop {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes fall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--x), 180px) rotate(var(--r)); }
+    }
+    @media (max-width: 480px) {
+      body { padding: 16px 10px; }
+      .card { min-height: calc(100vh - 32px); }
+      .content { min-height: calc(100vh - 52px); padding: 42px 24px 36px; }
+      .seal { width: 104px; height: 104px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="window">
-    <div class="titlebar">
-      <div class="dots">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-      </div>
-      <span>gift-catarina.pkg</span>
-      <span style="width:44px"></span>
-    </div>
+  <main class="card" id="card">
+    <span class="ornament left"></span>
+    <span class="ornament right"></span>
     <div class="content">
-      <div class="eyebrow">Vale Digital</div>
-      <h1>Para a Catarina</h1>
-      <p class="sub">Um pequeno embrulho pronto a abrir — sem pressas nem filas.</p>
+      <div class="eyebrow">Natal 2026</div>
+      <div class="divider"><span></span></div>
+      <h1>Para a<br>Catarina</h1>
+      <p class="sub">Há coisas bonitas que cabem num pequeno presente. Isto é uma delas.</p>
 
-      <div class="snippet">
-        const gift = { to: "Catarina", via: "MB WAY", locked: true };
+      <div class="seal" id="seal">
+        <span class="seal-text">Presente<br>especial</span>
       </div>
 
       <button class="btn" id="openBtn" type="button">Abrir presente</button>
 
       <section class="reveal" id="giftBox" aria-live="polite">
-        <div class="eyebrow">Desbloqueado</div>
+        <div class="reveal-label">Vale MB WAY</div>
         <div class="amount">30 €</div>
-        <p class="note">Enviado por MB WAY para escolheres o que te apetecer.</p>
+        <p class="note">Um mimo enviado com carinho para escolheres o que te faz sorrir.</p>
       </section>
     </div>
   </main>
   <script>
     const btn = document.getElementById("openBtn");
     const box = document.getElementById("giftBox");
+    const card = document.getElementById("card");
+    const seal = document.getElementById("seal");
+
+    function launchConfetti() {
+      const colors = ["#b93232", "#d4ad62", "#12392e", "#ffffff"];
+      const rect = card.getBoundingClientRect();
+
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${rect.width / 2 + (Math.random() - 0.5) * 180}px`;
+        piece.style.top = `${rect.height * 0.45}px`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--x", `${(Math.random() - 0.5) * 360}px`);
+        piece.style.setProperty("--r", `${Math.round(Math.random() * 540 - 270)}deg`);
+        piece.style.animationDelay = `${Math.random() * 0.18}s`;
+        card.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove());
+      }
+    }
+
     btn.addEventListener("click", () => {
       box.classList.add("show");
+      seal.style.transform = "rotate(8deg) scale(0.92)";
       btn.textContent = "Presente aberto ✓";
       btn.disabled = true;
-      btn.style.opacity = "0.65";
+      btn.style.opacity = "0.72";
+      launchConfetti();
     });
   </script>
 </body>
