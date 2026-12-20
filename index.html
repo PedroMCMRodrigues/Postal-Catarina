@@ -66,7 +66,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 54px 38px 44px;
+      padding: 28px 38px;
     }
     .eyebrow {
       color: var(--red);
@@ -108,20 +108,27 @@
     }
     .sub {
       max-width: 360px;
-      font-size: 18px;
-      line-height: 1.55;
+      font-size: 17px;
+      line-height: 1.45;
       color: var(--muted);
-      margin-bottom: 34px;
+      margin-bottom: 24px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 360px;
     }
     .seal {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 100px;
+      height: 100px;
+      flex: none;
       display: grid;
       place-items: center;
       border: 1px solid rgba(185, 50, 50, 0.25);
       border-radius: 50%;
-      margin-bottom: 30px;
       transition: transform 0.35s ease;
     }
     .seal::before {
@@ -149,7 +156,8 @@
       transform: rotate(-8deg);
     }
     .btn {
-      min-width: 210px;
+      flex: 1;
+      min-width: 0;
       border: 1px solid var(--red);
       border-radius: 2px;
       padding: 15px 24px;
@@ -215,10 +223,24 @@
       100% { opacity: 0; transform: translate(var(--x), 180px) rotate(var(--r)); }
     }
     @media (max-width: 480px) {
-      body { padding: 16px 10px; }
-      .card { min-height: calc(100vh - 32px); }
-      .content { min-height: calc(100vh - 52px); padding: 42px 24px 36px; }
-      .seal { width: 104px; height: 104px; }
+      body { padding: 10px; }
+      .card { min-height: calc(100vh - 20px); }
+      .content { min-height: calc(100vh - 40px); padding: 24px 18px; }
+      .eyebrow { margin-bottom: 8px; }
+      .divider { margin-bottom: 10px; }
+      h1 { margin-bottom: 12px; }
+      .sub { font-size: 15px; line-height: 1.4; margin-bottom: 18px; }
+      .actions { gap: 16px; }
+      .seal { width: 84px; height: 84px; }
+      .seal-text { font-size: 11px; }
+      .btn { padding: 14px 12px; }
+    }
+    @media (max-width: 350px) {
+      body { padding: 6px; }
+      .card { min-height: calc(100vh - 12px); border-width: 6px; }
+      .content { min-height: calc(100vh - 24px); padding: 16px 12px; }
+      h1 { font-size: 40px; }
+      .sub { font-size: 13.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -240,12 +262,13 @@
         <p class="note">Um mimo enviado com carinho para escolheres o que te faz sorrir.</p>
       </section>
 
-      <div class="seal" id="seal">
-        <span class="seal-text">Presente<br>especial</span>
+      <div class="actions">
+        <div class="seal" id="seal">
+          <span class="seal-text">Presente<br>especial</span>
+        </div>
+        <button class="btn" id="openBtn" type="button">Abrir presente</button>
+        <button class="btn" id="messageBtn" type="button" hidden>Mostrar mensagem</button>
       </div>
-
-      <button class="btn" id="openBtn" type="button">Abrir presente</button>
-      <button class="btn" id="messageBtn" type="button" hidden>Mostrar mensagem</button>
     </div>
   </main>
   <script>
