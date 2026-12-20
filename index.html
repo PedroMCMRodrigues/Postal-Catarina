@@ -112,12 +112,12 @@
       line-height: 1.45;
       color: var(--muted);
       margin-bottom: 24px;
-      text-align: justify;
     }
     .actions {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
       width: 100%;
       max-width: 360px;
     }
@@ -157,8 +157,8 @@
       transform: rotate(-8deg);
     }
     .btn {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
+      max-width: 250px;
       border: 1px solid var(--red);
       border-radius: 2px;
       padding: 15px 24px;
@@ -232,7 +232,7 @@
       h1 { font-size: 40px; margin-bottom: 16px; }
       h1 br { display: none; }
       .sub { font-size: 19px; line-height: 1.4; margin-bottom: 18px; }
-      .actions { gap: 16px; margin-top: auto; }
+      .actions { gap: 14px; margin-top: auto; }
       .seal { width: 84px; height: 84px; }
       .seal-text { font-size: 11px; }
       .btn { padding: 14px 12px; }
@@ -248,7 +248,13 @@
       .sub { font-size: 17px; }
     }
     @media (max-width: 350px) and (max-height: 700px) {
-      .sub { font-size: 15px; }
+      .sub { font-size: 14px; }
+    }
+    @media (min-width: 481px) and (max-height: 780px) {
+      body { padding: 16px 18px; }
+      .content { padding: 20px 38px; }
+      .seal { width: 76px; height: 76px; }
+      .actions { gap: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
