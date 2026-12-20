@@ -223,13 +223,14 @@
       100% { opacity: 0; transform: translate(var(--x), 180px) rotate(var(--r)); }
     }
     @media (max-width: 480px) {
-      body { padding: 10px; }
-      .card { min-height: calc(100vh - 20px); }
-      .content { min-height: calc(100vh - 40px); padding: 24px 18px; }
+      body { padding: 10px; place-items: start center; }
+      .card { min-height: calc(100svh - 20px); }
+      .content { min-height: calc(100svh - 40px); justify-content: flex-start; padding: 18px 14px; }
       .eyebrow { margin-bottom: 8px; }
       .divider { margin-bottom: 10px; }
-      h1 { margin-bottom: 12px; }
-      .sub { font-size: 15px; line-height: 1.4; margin-bottom: 18px; }
+      h1 { font-size: 40px; margin-bottom: 16px; }
+      h1 br { display: none; }
+      .sub { font-size: 17px; line-height: 1.4; margin-bottom: 18px; }
       .actions { gap: 16px; }
       .seal { width: 84px; height: 84px; }
       .seal-text { font-size: 11px; }
@@ -237,9 +238,9 @@
     }
     @media (max-width: 350px) {
       body { padding: 6px; }
-      .card { min-height: calc(100vh - 12px); border-width: 6px; }
-      .content { min-height: calc(100vh - 24px); padding: 16px 12px; }
-      h1 { font-size: 40px; }
+      .card { min-height: calc(100svh - 12px); border-width: 6px; }
+      .content { min-height: calc(100svh - 24px); padding: 16px 12px; }
+      h1 { font-size: 36px; }
       .sub { font-size: 13.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -254,7 +255,7 @@
     <div class="content">
       <div class="eyebrow">Natal 2026</div>
       <div class="divider"><span></span></div>
-      <h1>Para a<br>Catarina</h1>
+      <h1>Para a<br> Catarina</h1>
       <p class="sub" id="message">Olá, afilhada! Feliz Natal! Desejo que estes dias sejam preenchidos com muita alegria, no aconchego da família e junto à mesa repleta de iguarias boas. Quero que saibas que te admiro muito pela menina doce e simpática que sempre foste e pela mulher empenhada e lutadora que te tornaste. Desejo-te muitas felicidades e excelentes realizações pessoais e profissionais. Muitos beijinhos meus, da Patrícia, do Tiago, do Miguel e da Inês</p>
 
       <section class="reveal" id="giftBox" hidden>
