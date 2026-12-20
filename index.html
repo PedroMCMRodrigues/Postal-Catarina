@@ -167,16 +167,14 @@
     .btn:hover { background: #9f2828; }
     .btn:active { transform: scale(0.98); }
     .reveal {
-      display: none;
       width: 100%;
       max-width: 350px;
-      margin-top: 28px;
+      margin-bottom: 34px;
       padding: 20px 18px 16px;
       border-top: 1px solid rgba(212, 173, 98, 0.75);
       border-bottom: 1px solid rgba(212, 173, 98, 0.75);
       animation: pop 0.28s ease;
     }
-    .reveal.show { display: block; }
     .reveal-label {
       color: var(--gold);
       font-family: Arial, Helvetica, sans-serif;
@@ -198,6 +196,7 @@
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
+      margin-top: 10px;
     }
     .confetti {
       position: absolute;
@@ -234,22 +233,25 @@
       <div class="eyebrow">Natal 2026</div>
       <div class="divider"><span></span></div>
       <h1>Para a<br>Catarina</h1>
-      <p class="sub">Olá, afilhada! Feliz Natal! Desejo que estes dias sejam preenchidos com muita alegria, no aconchego da família e junto à mesa repleta de iguarias boas. Quero que saibas que te admiro muito pela menina doce e simpática que sempre foste e pela mulher empenhada e lutadora que te tornaste. Desejo-te muitas felicidades e excelentes realizações pessoais e profissionais. Muitos beijinhos meus, da Patrícia, do Tiago, do Miguel e da Inês</p>
+      <p class="sub" id="message">Olá, afilhada! Feliz Natal! Desejo que estes dias sejam preenchidos com muita alegria, no aconchego da família e junto à mesa repleta de iguarias boas. Quero que saibas que te admiro muito pela menina doce e simpática que sempre foste e pela mulher empenhada e lutadora que te tornaste. Desejo-te muitas felicidades e excelentes realizações pessoais e profissionais. Muitos beijinhos meus, da Patrícia, do Tiago, do Miguel e da Inês</p>
+
+      <section class="reveal" id="giftBox" hidden>
+        <div class="reveal-label">Verificar no MB WAY</div>
+        <p class="note">Um mimo enviado com carinho para escolheres o que te faz sorrir.</p>
+      </section>
 
       <div class="seal" id="seal">
         <span class="seal-text">Presente<br>especial</span>
       </div>
 
       <button class="btn" id="openBtn" type="button">Abrir presente</button>
-
-      <section class="reveal" id="giftBox" aria-live="polite">
-        <div class="reveal-label">Verificar no MB WAY</div>
-        <p class="note">Um mimo enviado com carinho para escolheres o que te faz sorrir.</p>
-      </section>
+      <button class="btn" id="messageBtn" type="button" hidden>Mostrar mensagem</button>
     </div>
   </main>
   <script>
     const btn = document.getElementById("openBtn");
+    const messageBtn = document.getElementById("messageBtn");
+    const message = document.getElementById("message");
     const box = document.getElementById("giftBox");
     const card = document.getElementById("card");
     const seal = document.getElementById("seal");
@@ -273,12 +275,22 @@
     }
 
     btn.addEventListener("click", () => {
-      box.classList.add("show");
+      message.hidden = true;
+      box.hidden = false;
+      btn.hidden = true;
+      messageBtn.hidden = false;
       seal.style.transform = "rotate(8deg) scale(0.92)";
-      btn.textContent = "Presente aberto ✓";
-      btn.disabled = true;
-      btn.style.opacity = "0.72";
+      messageBtn.focus();
       launchConfetti();
+    });
+
+    messageBtn.addEventListener("click", () => {
+      box.hidden = true;
+      message.hidden = false;
+      messageBtn.hidden = true;
+      btn.hidden = false;
+      seal.style.transform = "";
+      btn.focus();
     });
   </script>
 </body>
